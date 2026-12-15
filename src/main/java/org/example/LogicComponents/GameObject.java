@@ -18,6 +18,8 @@ public class GameObject {
     private State state;
     private static java.util.ArrayList<GameObject> layerObjects;    //list of all objects on the same layer, used for collision detection
 
+    //used to flip the sprite image if object is moving left
+    private Boolean flip=false;
     private SpriteSheet spriteSheet;
 
 
@@ -156,24 +158,33 @@ public class GameObject {
 
 
     public void setSpeed(int xspeed, int yspeed) {
-        this.xspeed = xspeed;
-        this.yspeed = yspeed;
 
-        if (this.yspeed>0){
-            state=State.MOVING_DOWN;
-        }
-        else if (this.yspeed<0){
-            state=State.MOVING_UP;
-        }
-        else if (this.xspeed>0){
-            state=State.MOVING_RIGHT;
-        }
-        else if (this.xspeed<0){
-            state=State.MOVING_LEFT;
-        }
-        else if (this.xspeed==0 && this.yspeed==0){
-            state=State.IDLE;
-        }
+         //changes image direction if horizontal direction changes
+         if (xspeed < 0) {
+             flip = false;
+         } else if (xspeed > 0) {
+             flip = true;
+         }
+
+         this.xspeed = xspeed;
+         this.yspeed = yspeed;
+
+
+         if (this.yspeed>0){
+             state=State.MOVING_DOWN;
+         }
+         else if (this.yspeed<0){
+             state=State.MOVING_UP;
+         }
+         else if (this.xspeed>0){
+             state=State.MOVING_RIGHT;
+         }
+         else if (this.xspeed<0){
+             state=State.MOVING_LEFT;
+         }
+         else if (this.xspeed==0 && this.yspeed==0){
+             state=State.IDLE;
+         }
     }
 
 
