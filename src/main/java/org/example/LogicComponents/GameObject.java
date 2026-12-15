@@ -19,7 +19,7 @@ public class GameObject {
     private static java.util.ArrayList<GameObject> layerObjects;    //list of all objects on the same layer, used for collision detection
 
     //used to flip the sprite image if object is moving left
-    private Boolean flip=false;
+    public Boolean flip=false;
     private SpriteSheet spriteSheet;
 
 

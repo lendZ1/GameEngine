@@ -35,15 +35,17 @@ public class Player extends GameObject{
                 break;
             case LEFT:
                 left=moving;
+                flip = true;
                 break;
             case RIGHT:
                 right=moving;
+                flip = false;
                 break;
         }
     }
 
     @Override
-    public void updatePosition() {    //sjekker også kollisjoner i denne metoden for å unngå å "dytte" objektet videre
+    public void updatePosition() {    //checks collisions and avoids "pushing" other objects
 
         int nextX = xpos;
         int nextY = ypos;
