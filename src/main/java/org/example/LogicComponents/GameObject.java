@@ -49,14 +49,26 @@ public class GameObject {
              glBegin(GL_QUADS);
 
              // Draw quad with texture coordinates (0,0) to (1,1)
-             glTexCoord2f(0, 0);
-             glVertex2f(xpos - cameraOffsetX, ypos - cameraOffsetY);
-             glTexCoord2f(1, 0);
-             glVertex2f(xpos + width - cameraOffsetX, ypos - cameraOffsetY);
-             glTexCoord2f(1, 1);
-             glVertex2f(xpos + width - cameraOffsetX, ypos + height - cameraOffsetY);
-             glTexCoord2f(0, 1);
-             glVertex2f(xpos - cameraOffsetX, ypos + height - cameraOffsetY);
+             if (flip) {
+                 glTexCoord2f(1, 0);
+                 glVertex2f(xpos - cameraOffsetX, ypos - cameraOffsetY);
+                 glTexCoord2f(0, 0);
+                 glVertex2f(xpos + width - cameraOffsetX, ypos - cameraOffsetY);
+                 glTexCoord2f(0, 1);
+                 glVertex2f(xpos + width - cameraOffsetX, ypos + height - cameraOffsetY);
+                 glTexCoord2f(1, 1);
+                 glVertex2f(xpos - cameraOffsetX, ypos + height - cameraOffsetY);
+             } else {
+                 glTexCoord2f(0, 0);
+                 glVertex2f(xpos - cameraOffsetX, ypos - cameraOffsetY);
+                 glTexCoord2f(1, 0);
+                 glVertex2f(xpos + width - cameraOffsetX, ypos - cameraOffsetY);
+                 glTexCoord2f(1, 1);
+                 glVertex2f(xpos + width - cameraOffsetX, ypos + height - cameraOffsetY);
+                 glTexCoord2f(0, 1);
+                 glVertex2f(xpos - cameraOffsetX, ypos + height - cameraOffsetY);
+             }
+
              glEnd();
              glDisable(GL_TEXTURE_2D);
 
