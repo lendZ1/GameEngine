@@ -1,0 +1,13 @@
+{
+  "name":"knight.png",
+  "sprites": [
+    {"number": 0, "top_left": [16, 16], "bottom_right": [45, 48]},
+    {"number": 1, "top_left": [86, 16], "bottom_right": [110, 48]},
+    {"number": 2, "top_left": [145, 16], "bottom_right": [173, 48]},
+    {"number": 3, "top_left": [18, 83], "bottom_right": [45, 112]},
+    {"number": 4, "top_left": [81, 83], "bottom_right": [109, 112]},
+    {"number": 5, "top_left": [145, 83], "bottom_right": [173, 112]},
+    {"number": 6, "top_left": [17, 145], "bottom_right": [45, 176]},
+    {"number": 7, "top_left": [81, 145], "bottom_right": [109, 176]}
+  ]
+}
