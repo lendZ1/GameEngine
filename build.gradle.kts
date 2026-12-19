@@ -20,6 +20,8 @@ val lwjglNatives = when {
 }
 
 dependencies {
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.20.1")
+
     implementation(platform("org.lwjgl:lwjgl-bom:$lwjglVersion"))
 
     implementation("org.lwjgl:lwjgl")
@@ -34,4 +36,3 @@ dependencies {
 application {
     mainClass.set("org.example.Main")
 }
-
