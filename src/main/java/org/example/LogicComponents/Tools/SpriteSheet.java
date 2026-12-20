@@ -18,6 +18,7 @@ public class SpriteSheet {
 
     private static final int BYTES_PER_PIXEL = 4;//3 for RGB, 4 for RGBA
     private BufferedImage spriteSheet;
+    private HashMap<String, Object> metaData;
 
     //used to check if the state cahnges and imageindex need to be reset
     private State currentState;
@@ -31,8 +32,10 @@ public class SpriteSheet {
     int ticksBetweenSpriteChange=15;
     int tickCounter=0;
 
-    public SpriteSheet(String path) {
-        this.spriteSheet = loadImage(path);
+    public SpriteSheet(String path) throws IOException {
+        metaData=Tools.jsonReader(path);
+
+        this.spriteSheet = loadImage((String) metaData.get("path"));
         images = new HashMap<>();
         for (State state : State.values()) {
             images.put(state, new ArrayList<>());

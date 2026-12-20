@@ -5,6 +5,7 @@ import org.example.Enums.State;
 
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -18,7 +19,7 @@ public class Game {
     Player player;
     int windowHeight, windowWidth;
 
-    public Game(){
+    public Game() throws IOException {
 
         windowWidth=1000;
         windowHeight=1000;
@@ -36,7 +37,7 @@ public class Game {
         gameMap = new GameMap(1500, 1500, windowWidth, windowHeight);
         gameMap.addGameObject(new GameObject(100, 100, 50, 50, Color.RED), 0);
 
-        player.addSprite("src/resources/images/sprites/knight.png");
+        player.addSprite("src/resources/images/sprites/knight.json");
         player.defineSpriteImages(State.IDLE, new ArrayList<>(Arrays.asList(
                 new ArrayList<>(Arrays.asList(0, 0, 64, 64)),
                 new ArrayList<>(Arrays.asList(64, 0, 64, 64)),

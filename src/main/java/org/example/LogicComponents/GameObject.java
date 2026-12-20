@@ -4,6 +4,7 @@ import org.example.Enums.State;
 import org.example.LogicComponents.Tools.SpriteSheet;
 
 import java.awt.*;
+import java.io.IOException;
 import java.util.ArrayList;
 
 import static org.lwjgl.opengl.GL11.*;
@@ -204,7 +205,7 @@ public class GameObject {
         this.layerObjects = layerObjects;
     }
 
-    public void addSprite(String loc){
+    public void addSprite(String loc) throws IOException {
          spriteSheet=new SpriteSheet(loc);
     }
 

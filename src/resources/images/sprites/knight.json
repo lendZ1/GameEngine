@@ -1,5 +1,6 @@
 {
-  "name":"knight.png",
+  "name":"knight",
+  "path": "src/resources/images/sprites/knight.png",
   "sprites": [
     {"number": 0, "top_left": [16, 16], "bottom_right": [45, 48]},
     {"number": 1, "top_left": [86, 16], "bottom_right": [110, 48]},
