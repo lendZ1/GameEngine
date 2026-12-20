@@ -18,7 +18,7 @@ public class SpriteSheet {
 
     private static final int BYTES_PER_PIXEL = 4;//3 for RGB, 4 for RGBA
     private BufferedImage spriteSheet;
-    private HashMap<String, Object> metaData;
+    private SpriteSheetMetaData metaData;
 
     //used to check if the state cahnges and imageindex need to be reset
     private State currentState;
@@ -33,13 +33,15 @@ public class SpriteSheet {
     int tickCounter=0;
 
     public SpriteSheet(String path) throws IOException {
-        metaData=Tools.jsonReader(path);
+        metaData=Tools.parseSpriteMetadata(path);
 
-        this.spriteSheet = loadImage((String) metaData.get("path"));
+        this.spriteSheet = loadImage(metaData.path);
         images = new HashMap<>();
         for (State state : State.values()) {
             images.put(state, new ArrayList<>());
         }
+
+        defineImages();
     }
 
     public BufferedImage getSprite(int x, int y, int width, int height) {
@@ -49,19 +51,24 @@ public class SpriteSheet {
         return spriteSheet.getSubimage(x, y, width, height);
     }
 
-    //Takes a list of lists of coordinates and returns a list of texture IDs for each sprite defined by those coordinates
-    public void defineImage(State state, ArrayList<ArrayList<Integer>> coordinates) {
-        ArrayList<Integer> textureIDs = new ArrayList<>();
-        for (ArrayList<Integer> coord : coordinates) {
-            int x = coord.get(0);
-            int y = coord.get(1);
-            int width = coord.get(2);
-            int height = coord.get(3);
+    //uses metadata to define the different prites in the image
+    private void defineImages() {
+        for (SpriteMetaData spriteData : metaData.sprites) {
+            int x = spriteData.startX;
+            int y = spriteData.startY;
+            int width =spriteData.width;
+            int height = spriteData.height;
             BufferedImage sprite = getSprite(x, y, width, height);
             int textureID = loadTexture(sprite);
-            textureIDs.add(textureID);
+
+            if (images.containsKey(spriteData.state)){
+                images.get(spriteData.state).add(textureID);
+            } else {
+                images.put(spriteData.state, new ArrayList<>());
+                images.get(spriteData.state).add(textureID);
+            }
+
         }
-        images.put(state, textureIDs);
     }
 
     //returns the textureID of the image that is to be drawn for each update

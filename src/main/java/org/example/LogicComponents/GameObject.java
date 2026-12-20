@@ -208,9 +208,4 @@ public class GameObject {
     public void addSprite(String loc) throws IOException {
          spriteSheet=new SpriteSheet(loc);
     }
-
-    //Takes a state and a list of coordinates for the sprite images in the sprite sheet for that state
-    public void defineSpriteImages(State state, ArrayList<ArrayList<Integer>> coordinates) {
-        spriteSheet.defineImage(state, coordinates);
-    }
 }

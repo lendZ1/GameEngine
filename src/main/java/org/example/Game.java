@@ -38,16 +38,6 @@ public class Game {
         gameMap.addGameObject(new GameObject(100, 100, 50, 50, Color.RED), 0);
 
         player.addSprite("src/resources/images/sprites/knight.json");
-        player.defineSpriteImages(State.IDLE, new ArrayList<>(Arrays.asList(
-                new ArrayList<>(Arrays.asList(0, 0, 64, 64)),
-                new ArrayList<>(Arrays.asList(64, 0, 64, 64)),
-                new ArrayList<>(Arrays.asList(128, 0, 64, 64)),
-                new ArrayList<>(Arrays.asList(0, 64, 64, 64)),
-                new ArrayList<>(Arrays.asList(64, 64, 64, 64)),
-                new ArrayList<>(Arrays.asList(128, 64, 64, 64)),
-                new ArrayList<>(Arrays.asList(0, 128, 64, 64)),
-                new ArrayList<>(Arrays.asList(64, 128, 64, 64))
-        )));
         gameMap.addPlayer(player,0);
 
     }
